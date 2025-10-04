@@ -1,6 +1,5 @@
 package com.dinnervery.backend.dto.member;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -15,7 +14,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class SignupRequest {
 
-    @Email(message = "올바른 이메일 형식이 아닙니다")
+    @NotBlank(message = "로그인 ID는 필수입니다")
+    @Size(min = 3, max = 20, message = "로그인 ID는 3-20자 사이여야 합니다")
+    @Pattern(regexp = "^[a-zA-Z0-9_]+$", message = "로그인 ID는 영문, 숫자, 언더스코어만 사용 가능합니다")
     private String loginId;
 
     @Size(min = 8, message = "비밀번호는 최소 8자 이상이어야 합니다")
@@ -26,4 +27,9 @@ public class SignupRequest {
 
     @Pattern(regexp = "^[0-9]{10,11}$", message = "올바른 전화번호 형식이 아닙니다 (10-11자리 숫자)")
     private String phoneNumber;
+
+    @NotBlank(message = "주소는 필수입니다")
+    private String address;
+
+    private String detailAddress;
 }
